@@ -1,0 +1,37 @@
+{
+  "name": "jieguan",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "packageManager": "pnpm@12.26.0",
+  "main": "electron/index.ts",
+  "scripts": {
+    "postinstall": "nuxt prepare",
+    "lint": "eslint",
+    "lint:fix": "eslint --fix",
+    "typecheck": "nuxt typecheck && tsc -p electron/tsconfig.json",
+    "nuxt:dev": "nuxt dev --port 2070 --no-tui",
+    "nuxt:build": "nuxt build",
+    "electron:dev": "CI=1 electron-forge start",
+    "electron:build": "electron-forge make",
+    "dev": "run-p --race --silent nuxt:dev electron:dev",
+    "build": "run-s --silent nuxt:build electron:build"
+  },
+  "dependencies": {
+    "@nuxt/ui": "^4.13.1",
+    "nuxt": "^4.7.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^10.0.0",
+    "@electron-forge/cli": "^8.0.1",
+    "@electron-forge/maker-zip": "^8.0.1",
+    "@tsconfig/node-ts": "^23.6.5",
+    "@tsconfig/node24": "^24.0.6",
+    "electron": "^45.6.1",
+    "eslint": "^10.16.0",
+    "npm-run-all2": "^9.1.0",
+    "typescript": "6.0.3",
+    "vue-tsc": "^3.4.1"
+  }
+}
